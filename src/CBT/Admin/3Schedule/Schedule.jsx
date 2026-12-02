@@ -533,7 +533,14 @@ function Schedule() {
                                 href={`${import.meta.env.BASE_URL}templates/gloryland-exam-template.xlsx`}
                                 download
                             >
-                                Download exam template
+                                Download excel template
+                            </a>
+                            <a
+                                className="sched-template"
+                                href={`${import.meta.env.BASE_URL}templates/sample_questions.docx`}
+                                download
+                            >
+                                Download word template
                             </a>
                         </div>
                     </div>
