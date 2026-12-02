@@ -65,7 +65,11 @@ if (DEMO) {
             return json({ token: 'demo-student-token', student: { id: 'stu_01', name: 'Demo Student' } })
         }
         if (method === 'POST' && path.endsWith('/admin/login')) {
-            return json({ token: 'demo-admin-token', admin: { id: 'admin01', name: 'Demo Admin' } })
+            const { adminId, password } = JSON.parse(init.body || '{}')
+            if (adminId === 'ADM-001a' && password === 'secret123') {
+                return json({ token: 'demo-admin-token', admin: { id: 'ADM-001a', name: 'Admin' } })
+            }
+            return json({ message: 'Invalid Admin ID or password' }, 401)
         }
 
         // ---- Admin: dashboard ----

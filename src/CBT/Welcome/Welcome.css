@@ -124,3 +124,15 @@
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* Admin credential hint */
+.wel-admin-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #6b6b6b;
+  text-align: center;
+}
+
+.wel-admin-hint strong {
+  color: var(--color-ink);
+}
