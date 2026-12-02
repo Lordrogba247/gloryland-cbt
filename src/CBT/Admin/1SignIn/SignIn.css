@@ -1,0 +1,96 @@
+.signin-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-main);
+    padding: 24px;
+  }
+  
+  .signin-wrap {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .signin-brand {
+    padding-left: 70px;
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+  
+  .signin-brand__school {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  
+  .signin-brand__console {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  
+  .signin-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 34px 34px 28px;
+  }
+  
+  .signin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  
+  .signin-field label {
+    font-size: 14px;
+  }
+  
+  .signin-field input {
+    height: 34px;
+    padding: 0 8px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .signin-field input::placeholder {
+    color: var(--color-placeholder);
+  }
+  
+  .signin-field input:focus {
+    box-shadow: 0 0 0 2px rgba(143, 16, 16, 0.25);
+  }
+  
+  .signin-error {
+    margin: -6px 0 12px;
+    font-size: 12px;
+    color: #b00020;
+  }
+  
+  .signin-btn {
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--color-primary-top), var(--color-primary-bottom));
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .signin-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }

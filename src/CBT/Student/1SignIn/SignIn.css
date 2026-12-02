@@ -1,0 +1,103 @@
+.stud-signin-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-main);
+  }
+  
+  .stud-signin-wrap {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .stud-signin-brand {
+    padding-left: 70px;
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+  
+  .stud-signin-brand__school {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  
+  .stud-signin-brand__console {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  
+  .stud-signin-card {
+    padding: 30px 34px 28px;
+    background: #ffffff;
+    border-radius: 26px;
+  }
+  
+  .stud-signin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  
+  .stud-signin-field label {
+    font-size: 14px;
+  }
+  
+  .stud-signin-field input {
+    height: 34px;
+    padding: 0 8px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .stud-signin-field input::placeholder {
+    color: var(--color-placeholder);
+  }
+  
+  .stud-signin-field input:focus {
+    box-shadow: 0 0 0 2px rgba(143, 16, 16, 0.25);
+  }
+  
+  .stud-signin-error {
+    margin: -6px 0 12px;
+    font-size: 12px;
+    color: #b00020;
+  }
+  
+  .stud-signin-btn {
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--color-primary-top), var(--color-primary-bottom));
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .stud-signin-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 400px) {
+    .stud-signin-brand {
+      padding-left: 0;
+      text-align: center;
+    }
+  }

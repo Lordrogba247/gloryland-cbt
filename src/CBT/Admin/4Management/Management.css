@@ -1,0 +1,268 @@
+.cm-page {
+  --maroon: #6b0f0f;
+  --maroon-dark: #3d0808;
+  --ink: #2a0a0a;
+  --bg: #f5f5f5;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 48px 80px 64px;
+  box-sizing: border-box;
+}
+
+.cm-page *,
+.cm-page *::before,
+.cm-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.cm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.cm-brand {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.cm-brand strong {
+  font-weight: 700;
+  color: var(--maroon-dark);
+}
+
+.cm-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
+.cm-signout-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--maroon-dark);
+  display: grid;
+  place-items: center;
+}
+
+.cm-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
+/* Main column */
+.cm-main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+.cm-title {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--maroon-dark);
+}
+
+.cm-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.cm-form-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.cm-input {
+  width: 210px;
+  height: 36px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--maroon-dark);
+  border-radius: 6px;
+}
+
+.cm-input::placeholder {
+  color: #d29a9a;
+}
+
+.cm-input:focus,
+.cm-edit-input:focus {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.cm-btn {
+  font: inherit;
+  font-size: 11px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    filter 0.15s ease,
+    background 0.15s ease;
+}
+
+.cm-btn:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+.cm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cm-btn-add,
+.cm-btn-red {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(180deg, #8a1a1a 0%, #5a0c0c 100%);
+  box-shadow: 0 1px 2px rgba(60, 0, 0, 0.35);
+}
+
+.cm-btn-add {
+  font-size: 8px;
+  height: 20px;
+  padding: 0 12px;
+}
+
+.cm-btn-red:hover:not(:disabled),
+.cm-btn-add:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.cm-btn-outline {
+  color: var(--maroon-dark);
+  background: transparent;
+  border: 1px solid #7a3b3b;
+}
+
+.cm-btn-outline:hover {
+  background: rgba(107, 15, 15, 0.07);
+}
+
+/* Messages */
+.cm-error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #b00020;
+}
+
+.cm-empty {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Divider and list */
+.cm-divider {
+  margin: 28px 0 24px;
+  border: 0;
+  border-top: 1px dashed var(--ink);
+  width: calc(100% + 80px);
+  margin-left: -40px;
+}
+
+.cm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+}
+
+.cm-row {
+  display: grid;
+  grid-template-columns: 105px 74px 74px;
+  column-gap: 26px;
+  align-items: center;
+  height: 32px;
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.cm-row .cm-btn {
+  width: 74px;
+  padding: 0;
+  height: 22px;
+  font-size: 10px;
+}
+
+.cm-edit-input {
+  height: 24px;
+  width: 105px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 13px;
+  border: 1.5px solid var(--maroon-dark);
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Tablet and mobile */
+@media (max-width: 720px) {
+  .cm-page {
+    padding: 28px 20px 48px;
+  }
+
+  .cm-form-row {
+    gap: 14px;
+  }
+
+  .cm-input {
+    flex: 1;
+    width: auto;
+  }
+
+  .cm-divider {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .cm-list {
+    padding-left: 0;
+  }
+
+  .cm-row {
+    grid-template-columns: 1fr 96px 96px;
+    column-gap: 10px;
+    height: 44px;
+  }
+
+  .cm-row .cm-btn {
+    width: 96px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .cm-edit-input {
+    width: 100%;
+    height: 30px;
+  }
+}

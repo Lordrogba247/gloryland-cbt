@@ -1,0 +1,351 @@
+.sched-page {
+    min-height: 100vh;
+    padding-bottom: 56px;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-main);
+  }
+  
+  .sched-main {
+    max-width: 509px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+  
+  .sched-title {
+    margin: 0 0 20px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .sched-error {
+    white-space: pre-line;
+}
+
+.sched-template {
+    font-size: 10px;
+    color: var(--color-primary-top);
+}
+  /* Fields */
+  .sched-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 37px;
+  }
+  
+  .sched-field,
+  .sched-qn {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .sched-field label:first-child,
+  .sched-qn label {
+    font-size: 13px;
+  }
+  
+  .sched-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .sched-input--lg {
+    font-size: 15px;
+  }
+  
+  .sched-input--lg::placeholder {
+    font-size: 11px;
+  }
+  
+  .sched-input::placeholder,
+  .sched-input.is-placeholder,
+  .is-placeholder {
+    color: var(--color-placeholder);
+  }
+  
+  .sched-input:focus {
+    box-shadow: 0 0 0 2px rgba(143, 16, 16, 0.25);
+  }
+  
+  .sched-input option {
+    color: var(--color-ink);
+  }
+  
+  .sched-select {
+    appearance: none;
+    padding-right: 28px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233b0a0a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+  
+  .sched-filebox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .sched-filebox span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  /* Image note + button */
+  .sched-imagenote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  
+  .sched-imagenote p {
+    margin: 0;
+    max-width: 360px;
+    font-size: 9px;
+    line-height: 1.4;
+    color: #6b6b6b;
+  }
+  
+  .sched-addbtn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    font-size: 9px;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--color-primary-top), var(--color-primary-bottom));
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  /* Image rows */
+  .sched-imgrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 37px;
+    align-items: flex-start;
+    margin-top: 22px;
+  }
+  
+  .sched-drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 62px;
+    padding: 0 12px;
+    font-size: 11px;
+    color: var(--color-placeholder);
+    border: 1.5px dashed var(--color-border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .sched-drop span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .sched-qnwrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  
+  .sched-qn {
+    width: 128px;
+    flex-shrink: 0;
+  }
+  
+  .sched-rowbtns {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  
+  .sched-rowbtns button {
+    display: flex;
+    padding: 0;
+    color: var(--color-ink);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .sched-rowbtns button:hover {
+    color: var(--color-primary-top);
+  }
+  
+  /* Messages + submit */
+  .sched-error,
+  .sched-success {
+    margin: 18px 0 0;
+    font-size: 12px;
+  }
+  
+  .sched-error {
+    color: #b00020;
+  }
+  
+  .sched-success {
+    color: #1b6e2d;
+  }
+  
+  .sched-submit {
+    width: calc(50% - 18px);
+    min-width: 200px;
+    height: 38px;
+    margin-top: 26px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--color-primary-top), var(--color-primary-bottom));
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .sched-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  
+  /* Scheduled tests list */
+  .sched-list {
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 22px 16px 0;
+    border-top: 1.5px dashed var(--color-ink);
+  }
+  
+  .sched-list__note {
+    margin: 0;
+    font-size: 11px;
+    color: #6b6b6b;
+  }
+  
+  .sched-list__note--error {
+    color: #b00020;
+  }
+  
+  .sched-list__retry {
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--color-ink);
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .sched-tests {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .sched-test {
+    display: grid;
+    grid-template-columns: 110px 1fr 92px 82px;
+    align-items: center;
+    gap: 0 18px;
+    padding: 8px 0;
+    font-size: 11px;
+  }
+  
+  .sched-test__class,
+  .sched-test__subject {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  /* closed rows: dim the text so they stand out from active tests */
+  .sched-test.is-closed .sched-test__class,
+  .sched-test.is-closed .sched-test__subject {
+    color: #9a8a8a;
+  }
+  
+  .sched-test__print,
+  .sched-test__close,
+  .sched-test__reactivate {
+    height: 22px;
+    padding: 0 8px;
+    font-family: inherit;
+    font-size: 9px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  
+  .sched-test__print {
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--color-primary-top), var(--color-primary-bottom));
+    border: none;
+  }
+  
+  .sched-test__close {
+    color: var(--color-ink);
+    background: #ffffff;
+    border: 1px solid #8a8a8a;
+  }
+  
+  .sched-test__close:not(:disabled):hover {
+    border-color: var(--color-primary-top);
+    color: var(--color-primary-top);
+  }
+  
+  .sched-test__reactivate {
+    color: #1b6e2d;
+    background: #ffffff;
+    border: 1px solid #1b6e2d;
+  }
+  
+  .sched-test__reactivate:not(:disabled):hover {
+    color: #ffffff;
+    background: #1b6e2d;
+  }
+  
+  .sched-test__print:disabled,
+  .sched-test__close:disabled,
+  .sched-test__reactivate:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 640px) {
+    .sched-grid,
+    .sched-imgrow {
+      grid-template-columns: 1fr;
+    }
+  
+    .sched-imgrow {
+      gap: 12px;
+    }
+  
+    .sched-imagenote {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .sched-submit {
+      width: 100%;
+    }
+  
+    .sched-test {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2d6d6;
+    }
+  }
