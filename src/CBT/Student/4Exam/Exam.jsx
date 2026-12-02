@@ -133,6 +133,8 @@ function Exam() {
     const answersRef = useRef(answers)
     const submittingRef = useRef(false)
     const autoSubmitRef = useRef(false)
+    const [fullscreenViolations, setFullscreenViolations] = useState(0)
+    const [warningAcknowledged, setWarningAcknowledged] = useState(false)
 
     useEffect(() => {
         answersRef.current = answers
@@ -214,6 +216,52 @@ function Exam() {
         window.addEventListener('beforeunload', handler)
         return () => window.removeEventListener('beforeunload', handler)
     }, [exam, submitted])
+
+    /* ---------- request fullscreen on exam entry ---------- */
+    useEffect(() => {
+        if (!exam || submitted) return
+        const elem = document.documentElement
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen().catch(() => {})
+        }
+    }, [exam, submitted])
+
+    /* ---------- anti-cheat: track fullscreen/tab/blur violations ---------- */
+    const recordViolation = useCallback(() => {
+        if (!exam || submitted) return
+        setFullscreenViolations((prev) => {
+            const next = prev + 1
+            if (next >= 2) {
+                // Second violation: auto submit
+                submit()
+            }
+            return next
+        })
+    }, [exam, submitted, submit])
+
+    useEffect(() => {
+        if (!exam || submitted) return
+
+        const onFullscreenChange = () => {
+            if (!document.fullscreenElement) recordViolation()
+        }
+        const onVisibilityChange = () => {
+            if (document.hidden) recordViolation()
+        }
+        const onBlur = () => {
+            recordViolation()
+        }
+
+        document.addEventListener('fullscreenchange', onFullscreenChange)
+        document.addEventListener('visibilitychange', onVisibilityChange)
+        window.addEventListener('blur', onBlur)
+
+        return () => {
+            document.removeEventListener('fullscreenchange', onFullscreenChange)
+            document.removeEventListener('visibilitychange', onVisibilityChange)
+            window.removeEventListener('blur', onBlur)
+        }
+    }, [exam, submitted, recordViolation])
 
     /* ---------- keyboard: arrows to move, A/B/C/D = the 1st/2nd/3rd/4th option shown ---------- */
     useEffect(() => {
@@ -302,6 +350,12 @@ function Exam() {
 
     const timerClass =
         secondsLeft <= DANGER_SECONDS ? ' is-danger' : secondsLeft <= WARN_SECONDS ? ' is-warning' : ''
+
+    const acknowledgeWarning = () => {
+        setWarningAcknowledged(true)
+    }
+
+    const showWarning = fullscreenViolations === 1 && !warningAcknowledged
 
     return (
         <div className="exam-page">
@@ -481,6 +535,29 @@ function Exam() {
                             )}
                             <button type="button" className="exam-submit" disabled={submitting} onClick={submit}>
                                 {submitting ? 'Submitting...' : timeUp ? 'Submit now' : 'Yes, submit'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {showWarning && (
+                <div className="exam-overlay" role="dialog" aria-modal="true">
+                    <div className="exam-dialog exam-dialog--warn">
+                        <h2>Fullscreen Warning</h2>
+                        <p>
+                            You have left the fullscreen exam screen. This is your <strong>first warning</strong>.
+                        </p>
+                        <p className="exam-dialog__warn">
+                            Leaving the screen again will automatically submit your exam.
+                        </p>
+                        <div className="exam-dialog__btns">
+                            <button
+                                type="button"
+                                className="exam-submit"
+                                onClick={acknowledgeWarning}
+                            >
+                                I understand, continue exam
                             </button>
                         </div>
                     </div>

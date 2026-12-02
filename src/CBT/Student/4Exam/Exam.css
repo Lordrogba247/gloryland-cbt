@@ -381,6 +381,14 @@
     border-radius: 14px;
 }
 
+.exam-dialog--warn {
+    border: 2px solid #b36b00;
+}
+
+.exam-dialog--warn h2 {
+    color: #b36b00;
+}
+
 .exam-dialog h2 {
     margin: 0 0 10px;
     font-size: 18px;
