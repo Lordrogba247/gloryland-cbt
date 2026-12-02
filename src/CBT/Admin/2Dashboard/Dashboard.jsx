@@ -38,6 +38,15 @@ function TestIcon({ size = 12 }) {
     )
 }
 
+function BackIcon() {
+    return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+        </svg>
+    )
+}
+
 function NoteIcon() {
     return (
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 20 20">
@@ -86,6 +95,10 @@ function Dashboard() {
         navigate('/admin', { replace: true })
     }
 
+    const goBackToWelcome = () => {
+        navigate('/', { replace: true })
+    }
+
     const show = (value) => (stats ? value : '--')
 
     return (
@@ -99,6 +112,10 @@ function Dashboard() {
                 <button type="button" className="dash-signout" onClick={handleSignOut}>
                     <span>Sign out</span>
                     <SignOutIcon />
+                </button>
+                <button type="button" className="dash-back" onClick={goBackToWelcome}>
+                    <BackIcon />
+                    <span>Back to welcome</span>
                 </button>
             </header>
 

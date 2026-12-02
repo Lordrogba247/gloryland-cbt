@@ -26,7 +26,7 @@ function BackIcon() {
     )
 }
 
-function AdminHeader({ showBack = false, backTo = '/admin/dashboard' }) {
+function AdminHeader({ showBack = false, backTo = '/' }) {
     const navigate = useNavigate()
 
     const handleSignOut = () => {

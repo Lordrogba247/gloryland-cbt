@@ -48,9 +48,9 @@ function Welcome() {
                     <button type="button" className="wel-admin" onClick={() => navigate('/admin')}>
                         Login as Admin
                     </button>
-                    <p className="wel-admin-hint">
+                    {/* <p className="wel-admin-hint">
                         Admin ID: <strong>ADM-001a</strong> &nbsp;•&nbsp; Password: <strong>secret123</strong>
-                    </p>
+                    </p> */}
                 </div>
             </div>
         </div>

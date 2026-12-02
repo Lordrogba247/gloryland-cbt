@@ -146,12 +146,12 @@ export default function ClassManagement() {
                 </button>
             </header>
 
-            <button type="button" className="cm-back" onClick={() => navigate(-1)}>
+            <button type="button" className="cm-back" onClick={() => navigate('/')}>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M9 14L4 9l5-5" />
                     <path d="M4 9h10a6 6 0 0 1 6 6v3" />
                 </svg>
-                Back
+                Back to welcome
             </button>
 
             <main className="cm-main">
