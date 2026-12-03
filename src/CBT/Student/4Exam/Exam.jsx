@@ -353,6 +353,11 @@ function Exam() {
 
     const acknowledgeWarning = () => {
         setWarningAcknowledged(true)
+        // Re-request fullscreen after acknowledging the warning
+        const elem = document.documentElement
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen().catch(() => {})
+        }
     }
 
     const showWarning = fullscreenViolations === 1 && !warningAcknowledged
