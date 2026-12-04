@@ -52,7 +52,7 @@ export default function ClassManagement() {
             return
         }
         api('/admin/classes')
-            .then(setClasses)
+            .then((data) => setClasses(Array.isArray(data) ? data : data.classes || []))
             .catch(handleError)
             .finally(() => setLoading(false))
         // eslint-disable-next-line react-hooks/exhaustive-deps

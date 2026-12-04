@@ -32,8 +32,21 @@ function HintIcon() {
   )
 }
 
+function BackIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+    </svg>
+  )
+}
+
 function StudentClassSelect() {
   const navigate = useNavigate()
+
+  const goBackToWelcome = () => {
+    navigate('/', { replace: true })
+  }
 
   const [classes, setClasses] = useState([])
   const [loading, setLoading] = useState(true)
@@ -123,6 +136,11 @@ function StudentClassSelect() {
           <h1 className="cls-brand__school">GLORYLAND SCHOOLS</h1>
           <p className="cls-brand__console">EXAM CONSOLE</p>
         </header>
+
+        <button type="button" className="cls-back" onClick={goBackToWelcome}>
+          <BackIcon />
+          <span>Back</span>
+        </button>
 
         <p className="cls-hint">
           <HintIcon />

@@ -4,6 +4,15 @@ import './SignIn.css'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
+function BackIcon() {
+    return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+        </svg>
+    )
+}
+
 function SignIn() {
     const navigate = useNavigate()
     const [adminId, setAdminId] = useState('')
@@ -46,6 +55,10 @@ function SignIn() {
         }
     }
 
+    const goBackToWelcome = () => {
+        navigate('/', { replace: true })
+    }
+
     return (
         <div className="signin-page">
             <div className="signin-wrap">
@@ -53,6 +66,11 @@ function SignIn() {
                     <h1 className="signin-brand__school">GLORYLAND SCHOOLS</h1>
                     <p className="signin-brand__console">EXAM CONSOLE</p>
                 </header>
+
+                <button type="button" className="signin-back" onClick={goBackToWelcome}>
+                    <BackIcon />
+                    <span>Back</span>
+                </button>
 
                 <form className="signin-card" onSubmit={handleSubmit} noValidate>
                     <div className="signin-field">

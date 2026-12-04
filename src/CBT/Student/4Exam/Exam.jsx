@@ -174,6 +174,7 @@ function Exam() {
                     attemptId: exam.test.attemptId ?? null,
                     testId: exam.test.id,
                     admissionNo: exam.session.student?.admissionNo ?? null,
+                    fullName: exam.session.student?.fullName ?? null,
                     answers: answersRef.current, // { [questionId]: optionId }, unanswered omitted
                 }),
             })

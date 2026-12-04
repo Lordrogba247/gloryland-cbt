@@ -49,24 +49,6 @@
   color: var(--color-ink);
 }
 
-.dash-back {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 0;
-  font-family: inherit;
-  font-size: 11px;
-  color: #6b6b6b;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.dash-back:hover {
-  color: var(--color-ink);
-}
-
 /* Main */
 .dash-main {
   width: 100%;

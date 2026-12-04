@@ -77,6 +77,28 @@
     color: #b00020;
   }
   
+  .signin-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 18px 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 12px;
+    color: #6b6b6b;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .signin-back svg {
+    color: var(--color-ink);
+  }
+
+  .signin-back:hover {
+    color: var(--color-ink);
+  }
+
   .signin-btn {
     width: 100%;
     height: 36px;
