@@ -462,7 +462,7 @@ function Schedule() {
 
     return (
         <div className="sched-page">
-            <AdminHeader showBack backTo="/" />
+            <AdminHeader showBack backTo="/admin/dashboard" />
 
             <main className="sched-main">
                 <h1 className="sched-title">Schedule Test</h1>
